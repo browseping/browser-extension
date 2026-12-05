@@ -40,7 +40,7 @@ export function Welcome() {
 
         <div className="mt-12 divide-y divide-line rounded-xl border border-line bg-surface">
           <section className="p-6">
-            <h2 className="text-[15px] font-semibold text-ink">Add your last 90 days</h2>
+            <h2 className="text-[15px] font-semibold text-ink">Add your past browsing</h2>
             <p className="mt-1 mb-4 text-[13.5px] text-ink-2">
               Optional. See your past browsing right away, estimated from your browser history. Your browser will ask
               for permission first.

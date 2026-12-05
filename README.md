@@ -12,7 +12,7 @@ BrowsePing measures how long the tab in front of you stays in front of you, and 
 - **Week, month and year**: daily bars by category, comparisons with the previous period, and a year heatmap.
 - **Focus score and streaks**: time on learning and work versus social, video and shopping, with a daily focus goal.
 - **Sites**: search, filter, change a site's category, stop tracking it or delete its data.
-- **Your data, your control**: export to JSON or CSV, restore a backup, delete everything. Optional import of the last 90 days from browser history.
+- **Your data, your control**: export to JSON or CSV, restore a backup, delete everything. Optional import of your past browsing history.
 - **Light and dark** themes that follow your system.
 
 ## Privacy

@@ -1,6 +1,6 @@
 /**
  * History has visits, not durations: each visit gets the gap to the next one (max 5 min),
- * stored as estimated. Only pre-install time is imported.
+ * stored as estimated. Imports everything the browser keeps from before install.
  */
 
 import { browser } from 'wxt/browser';
@@ -8,7 +8,6 @@ import { recordSpans, removeEstimated, type Span } from './db';
 import { siteFromUrl } from './domain';
 import { MS, dayKey } from './time';
 
-export const IMPORT_DAYS = 90;
 export const VISIT_CAP_MS = 5 * MS.minute;
 
 export interface Visit {
@@ -61,15 +60,15 @@ export interface ImportOptions {
 }
 
 export async function importHistory(options: ImportOptions): Promise<{ days: number; seconds: number }> {
-  const start = options.end - IMPORT_DAYS * MS.day;
   const items = await browser.history.search({
     text: '',
-    startTime: start,
+    startTime: 0,
     endTime: options.end,
-    maxResults: 100_000,
+    // Default is 100; no unlimited option exists.
+    maxResults: 1_000_000,
   });
 
-  const urls = items.map((item) => item.url).filter((url): url is string => !!url && /^https?:/.test(url));
+  const urls = items.map((item) => item.url).filter((url): url is string => !!url);
   const visits: Visit[] = [];
   const BATCH = 25;
 
@@ -80,7 +79,7 @@ export async function importHistory(options: ImportOptions): Promise<{ days: num
       const site = siteFromUrl(batch[j], options.splitSites);
       if (!site || options.ignored.includes(site)) return;
       for (const v of list) {
-        if (v.visitTime && v.visitTime >= start && v.visitTime < options.end) visits.push({ site, time: v.visitTime });
+        if (v.visitTime && v.visitTime < options.end) visits.push({ site, time: v.visitTime });
       }
     });
     options.onProgress?.(Math.min(i + BATCH, urls.length), urls.length);

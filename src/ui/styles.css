@@ -1,0 +1,177 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-display: block;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-display: block;
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  src: url('@fontsource-variable/mona-sans/files/mona-sans-latin-ext-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f5f7fb;
+  --surface: #ffffff;
+  --sunk: #edf1f7;
+  --line: #e1e6ef;
+  --line-strong: #cfd6e3;
+  --ink: #0e1a3a;
+  --ink-2: #46536f;
+  --ink-3: #7c88a2;
+  --navy: #1d3a8a;
+  --navy-soft: #e6ecfa;
+  --ping: #0bb4d2;
+  --positive: #157a4a;
+  --negative: #b4363f;
+  --negative-soft: #fbe9eb;
+
+  --cat-learning: #2f5bd3;
+  --cat-work: #14919b;
+  --cat-reading: #7a6bc7;
+  --cat-social: #d2566f;
+  --cat-video: #dd8a2b;
+  --cat-shopping: #b0659f;
+  --cat-other: #9aa4b8;
+
+  --heat-0: #edf1f7;
+  --heat-1: #cbd8f5;
+  --heat-2: #8fa9e9;
+  --heat-3: #4b70d6;
+  --heat-4: #1d3a8a;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #0a1020;
+  --surface: #10182b;
+  --sunk: #0d1426;
+  --line: #1f2a42;
+  --line-strong: #2c3956;
+  --ink: #e7ecf6;
+  --ink-2: #a5b0c7;
+  --ink-3: #6d7894;
+  --navy: #7c9bf0;
+  --navy-soft: #18254a;
+  --ping: #35d0ea;
+  --positive: #4cc38a;
+  --negative: #f07a83;
+  --negative-soft: #3a1820;
+
+  --cat-learning: #6f93f2;
+  --cat-work: #3fc1c9;
+  --cat-reading: #a497e6;
+  --cat-social: #ec8097;
+  --cat-video: #f0ae5e;
+  --cat-shopping: #d18fc2;
+  --cat-other: #5e6984;
+
+  --heat-0: #141d33;
+  --heat-1: #1c2d5c;
+  --heat-2: #2c4a96;
+  --heat-3: #4f74d9;
+  --heat-4: #8eaaf5;
+}
+
+@theme inline {
+  --font-sans: 'Mona Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunk: var(--sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-navy: var(--navy);
+  --color-navy-soft: var(--navy-soft);
+  --color-ping: var(--ping);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01';
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--navy-soft);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .wide {
+    font-stretch: 125%;
+  }
+  .semi-wide {
+    font-stretch: 112%;
+  }
+}
+
+@keyframes ping-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.ping-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ping);
+}
+.ping-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ping);
+  animation: ping-pulse 1.8s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ping-dot::after {
+    animation: none;
+  }
+}

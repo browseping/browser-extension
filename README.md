@@ -1,134 +1,79 @@
-# BrowsePing Browser Extension
+# BrowsePing
 
-## Overview
+Screen time for your browser. Private by default: every number is computed on your device.
 
-BrowsePing is an open-source browser extension that transforms your solitary browsing into a vibrant social experience. Connect with friends, share your digital presence, and discover what's capturing everyone's attention across the web. Make your browsing more insightful with comprehensive analytics, real-time presence tracking, and meaningful social interactions.
+BrowsePing measures how long the tab in front of you stays in front of you, and turns that into a clear picture of your day, week and year. There is no account and no server. The extension contains no code that sends data anywhere.
 
-### Key Features
+## Features
 
-- **Social Presence**: See what your friends are browsing in real-time and connect over shared interests
-- **Advanced Analytics**: Track your browsing habits with detailed insights including hourly presence, tab usage, and productivity metrics
-- **Friend System**: Add friends, send messages, and engage in meaningful conversations about your online discoveries
-- **Privacy First**: Full control over your data with customizable privacy settings
-- **Real-time Messaging**: Built-in inbox to chat with your network
-- **Leaderboard**: Friendly competition to see who's the most active browser
+- **Automatic tracking** of the active tab, per site. Pauses when you step away or lock the screen, keeps counting while a lecture or video plays.
+- **Three ways to open it**: a popup for a quick look, a side panel that stays beside your work, and a full-tab dashboard with the details.
+- **Today**: total time, a timeline of your day, top sites, categories and when you browsed.
+- **Week, month and year**: daily bars by category, comparisons with the previous period, and a year heatmap.
+- **Focus score and streaks**: time on learning and work versus social, video and shopping, with a daily focus goal.
+- **Sites**: search, filter, change a site's category, stop tracking it or delete its data.
+- **Your data, your control**: export to JSON or CSV, restore a backup, delete everything. Optional import of the last 90 days from browser history.
+- **Light and dark** themes that follow your system.
 
-Learn more at [browseping.com](https://www.browseping.com)
+## Privacy
 
-## Download
+- Only the site name is stored (`github.com`), never the page URL or title.
+- Data lives in IndexedDB in your browser profile.
+- Private windows are never tracked.
+- Optional permissions (browser history) are only requested when you click the button that needs them.
 
-- **Chrome Web Store**: [Install BrowsePing](https://chromewebstore.google.com/detail/browseping/lkcmcldjgmbojnhepnhegkmddfempmcd)
-- **Microsoft Edge Add-ons**: [Install BrowsePing](https://microsoftedge.microsoft.com/addons/detail/browseping)
+## Browsers
 
-Compatible with Chrome, Edge, Brave, Opera, and other Chromium-based browsers.
+| Browser | Build | Install |
+| --- | --- | --- |
+| Chrome, Edge, Brave, Opera, Vivaldi, Arc | `pnpm build` | Chrome Web Store, or load `.output/chrome-mv3` unpacked |
+| Firefox 115+ | `pnpm build` | Load `.output/firefox-mv3` from `about:debugging` |
+| Safari (macOS) | `pnpm build` | Convert with `xcrun safari-web-extension-packager .output/safari-mv3` and run from Xcode |
 
-## Installation for Development
+Release zips for every browser are attached to each [GitHub release](https://github.com/browseping/browser-extension/releases).
 
-### Setup Steps
+## Development
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/browseping/browser-extension.git
-   cd browser-extension
-   ```
+Requires Node 20+ and pnpm.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/browseping/browser-extension.git
+cd browser-extension
+pnpm install
+pnpm dev            # Chrome with hot reload
+pnpm dev:firefox    # Firefox with hot reload
+```
 
-3. **Configure environment variables**
-   
-   Copy the example environment file:
-   ```bash
-   cp .env.example .env
-   ```
+| Script | What it does |
+| --- | --- |
+| `pnpm dev` / `pnpm dev:firefox` | Run in a fresh browser profile with hot reload |
+| `pnpm build` | Production builds for Chrome, Firefox, Edge and Safari in `.output/` |
+| `pnpm zip` | Store-ready zips for every browser |
+| `pnpm typecheck` | TypeScript |
 
-   Edit the `.env` file to configure your backend URL:
-   
-   - **For production testing** (default): Keep `BACKEND_URL=https://api.browseping.com`
-   - **For local development**: Use the [browseping/server](https://github.com/browseping/server) repository and update `.env`: `BACKEND_URL=http://localhost:3000`
-
-4. **Start development mode**
-   ```bash
-   npm run dev
-   ```
-
-5. **Load the extension in your browser**
-   
-   - Open Chrome/Edge and navigate to `chrome://extensions/` (or `edge://extensions/`)
-   - Enable **Developer mode** (toggle in the top right)
-   - Click **Load unpacked**
-   - Select the `dist` directory from your project folder
-   
-   The extension is now loaded! Any code changes will trigger automatic rebuilds (you may need to reload the extension to see changes).
-
-## Scripts
-
-The project includes the following npm scripts:
-
-- **`npm run dev`**: Runs webpack in watch mode for development. This continuously rebuilds the extension as you make changes to the code, making it ideal for development.
-
-- **`npm run build`**: Builds the extension for production. This creates optimized files in the `dist` directory ready for distribution.
-
-## Development Workflow
-
-1. Run `npm run dev` to start the development build process
-2. Load the extension from the `dist` folder into your browser:
-   - Open Chrome/Edge and navigate to `chrome://extensions/` (or `edge://extensions/`)
-   - Enable **Developer mode**
-   - Click **Load unpacked** and select the `dist` directory
-3. Make changes to the code - the extension will automatically rebuild
-4. Reload the extension in your browser to see changes (click the refresh icon on the extension card)
-
-## Project Structure
+### Project structure
 
 ```
-browser-extension/
-├── src/
-│   ├── background/       # Background service worker
-│   ├── popup/           # Extension popup UI
-│   │   ├── components/  # React components
-│   │   ├── context/     # React context providers
-│   │   ├── pages/       # Page components
-│   │   └── utils/       # Utility functions
-│   └── services/        # API and service integrations
-├── public/              # Static assets
-├── dist/                # Built extension files
-└── manifest.json        # Extension manifest
+src/
+  entrypoints/       background worker, popup, side panel, dashboard, welcome page
+  core/              tracking, database, metrics, settings. No React.
+  ui/                design tokens, shared components, charts
+  views/             screens shared between the dashboard, popup and side panel
 ```
+
+Built with [WXT](https://wxt.dev), React, TypeScript, Tailwind CSS, [Dexie](https://dexie.org) and [Lucide](https://lucide.dev) icons.
 
 ## Contributing
 
-We welcome contributions! BrowsePing is an open-source project and we'd love your help in making it better. Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on how to get started.
-
-Join our community on [Discord](https://discord.gg/GdhXuEAZ) to discuss ideas, ask questions, and collaborate with other contributors.
-
-Visit our [GitHub organization](https://github.com/browseping) to explore more repositories and contribute.
-
-## Support
-
-- **Help Center**: [browseping.com/help](https://www.browseping.com/help)
-- **Contact Us**: [browseping.com/contact](https://www.browseping.com/contact)
-- **Email**: [support@browseping.com](mailto:support@browseping.com)
+Read the [contributing guide](CONTRIBUTING.md). Join the [Discord](https://discord.gg/GdhXuEAZ) to discuss ideas.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).
 
-## Community & Links
-
-### Connect With Us
-
-- **Discord**: [Join our community](https://discord.gg/GdhXuEAZ)
-- **Twitter/X**: [@BrowsePing](https://x.com/browseping)
-- **LinkedIn**: [BrowsePing Company](https://www.linkedin.com/company/browseping)
-- **GitHub**: [github.com/browseping](https://github.com/browseping)
-
----
 ## Contributors
 
-Thanks to all the wonderful people who have contributed to this project.
+Thanks to everyone who has contributed to BrowsePing.
 
 <a href="https://github.com/browseping/browser-extension/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=browseping/browser-extension" />

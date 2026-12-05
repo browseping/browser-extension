@@ -133,7 +133,7 @@ fixed it
 ### Before Submitting a PR
 
 1. **Test your changes thoroughly** - Ensure your code works as expected
-2. **Run the build** - Make sure `npm run build` completes without errors
+2. **Run the build** - Make sure `pnpm build` completes without errors
 3. **Check for breaking changes** - Your PR should only contain changes related to your contribution
 4. **Update documentation** - If you've added features, update the README or relevant docs
 5. **Self-review your code** - Check for console logs, commented code, or debug statements
@@ -225,62 +225,35 @@ Add screenshots for UI changes
 
 ## Development Setup
 
-Please refer to the [README.md](README.md) for detailed development setup instructions.
+See the [README](README.md#development). Quick start:
 
-Quick start:
 ```bash
 git clone https://github.com/browseping/browser-extension.git
 cd browser-extension
-npm install
-cp .env.example .env
-npm run dev
+pnpm install
+pnpm dev
 ```
+
+## Ground rules for this codebase
+
+- **No network code in 2.0.** Nothing is sent anywhere. Cloud sync is planned as a separate, opt-in module.
+- **Store only the site name.** Never store URLs, paths, page titles or anything typed by the user.
+- **`src/core` has no React or DOM code.** Logic goes there; UI goes in `src/ui` and `src/views`.
+- **Icons come from `lucide-react`.** No inline SVG icons, no emoji as icons.
+- **Use the design tokens** in `src/ui/styles.css` (`text-ink`, `bg-surface`, `border-line`...). No raw hex colors in components.
+- **Comments are short and explain why**, not what the code already says.
 
 ## Coding Standards
 
-### TypeScript
-
-- Use TypeScript for all new code
-- Define proper types and interfaces
-- Avoid using `any` type unless absolutely necessary
-- Use meaningful variable and function names
-
-### React
-
-- Use functional components with hooks
-- Keep components small and focused
-- Extract reusable logic into custom hooks
-- Use proper prop types
-
-### CSS/Tailwind
-
-- Use Tailwind CSS utility classes
-- Follow existing styling patterns
-- Ensure responsive design
-- Test on different screen sizes
-
-### Code Style
-
-- Use 2 spaces for indentation
-- Use semicolons
-- Use single quotes for strings
-- Add meaningful comments for complex logic
-- Remove console.logs before committing
-- Keep functions small and focused
-- Follow DRY (Don't Repeat Yourself) principles
-
-### File Naming
-
-- Use PascalCase for component files: `UserProfile.tsx`
-- Use camelCase for utility files: `localStorage.ts`
-- Use kebab-case for style files: `user-profile.css`
+- TypeScript strict mode. Avoid `any`.
+- Functional React components and hooks.
+- 2 spaces, semicolons, single quotes.
+- Components in PascalCase files (`SiteView.tsx`), utilities in kebab-case or camelCase (`history-import.ts`).
 
 ## Testing
 
-- Write tests for new features
-- Ensure existing tests pass
-- Test edge cases and error scenarios
-- Test on multiple browsers if UI changes are made
+- `pnpm typecheck && pnpm build` must pass.
+- If you change UI, test in Chrome and Firefox, in light and dark mode, and include screenshots in the PR.
 
 ## Questions or Issues?
 
